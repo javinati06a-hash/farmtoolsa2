@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Rocha’s English Class: Farm Animals A2</title>
+  <!-- Google Fonts: Nunito (easy to read) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN for colorful analytics charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            farmGreen: '#3d7a47',
+            farmLightGreen: '#68a357',
+            farmAmber: '#d99126',
+            farmRed: '#b84233',
+            farmSky: '#3b82b6',
+            farmCream: '#fdf8ec',
+            farmDarkBg: '#141f17',
+            farmDarkCard: '#1d2d22',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-page: #fdf8ec;
+      --bg-card: #ffffff;
+      --text-main: #243326;
+      --text-muted: #4b614e;
+      --border-soft: #d6e2d0;
+      --accent-primary: #3d7a47;
+      --accent-amber: #d99126;
+      --accent-red: #b84233;
+      --mc-tint: rgba(61, 122, 71, 0.11);
+      --mc-tint-hover: rgba(61, 122, 71, 0.22);
+      --glow-color-1: #68a357;
+      --glow-color-2: #e3a73b;
+      --glow-color-3: #b84233;
+    }
+
+    html.dark {
+      --bg-page: #131f16;
+      --bg-card: #1d2e22;
+      --text-main: #f3f7f2;
+      --text-muted: #c2d6c4;
+      --border-soft: #334d39;
+      --accent-primary: #68b873;
+      --accent-amber: #f0b44c;
+      --accent-red: #e36859;
+      --mc-tint: rgba(104, 184, 115, 0.16);
+      --mc-tint-hover: rgba(104, 184, 115, 0.28);
+      --glow-color-1: #68b873;
+      --glow-color-2: #f0b44c;
+      --glow-color-3: #e36859;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .card-surface {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Shiny Animated Glowing Border for Inputs & Answer Boxes */
+    @keyframes shinyBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .shiny-box {
+      position: relative;
+      border-radius: 0.9rem;
+      padding: 2.5px;
+      background: linear-gradient(120deg, var(--glow-color-1), var(--glow-color-2), var(--glow-color-3), var(--glow-color-2), var(--glow-color-1));
+      background-size: 300% 300%;
+      animation: shinyBorder 5s ease infinite;
+      box-shadow: 0 0 12px rgba(217, 145, 38, 0.25);
+    }
+
+    .shiny-box > input,
+    .shiny-box > textarea,
+    .shiny-box > select {
+      width: 100%;
+      border: none !important;
+      outline: none !important;
+      border-radius: 0.72rem;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      padding: 0.65rem 0.9rem;
+      font-size: 1rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    .shiny-box-inline {
+      display: inline-block;
+      border-radius: 0.45rem;
+      padding: 2px;
+      background: linear-gradient(120deg, var(--glow-color-1), var(--glow-color-2), var(--glow-color-3), var(--glow-color-1));
+      background-size: 250% 250%;
+      animation: shinyBorder 4s ease infinite;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+
+    .shiny-box-inline > input {
+      width: 2.6rem;
+      text-align: center;
+      border: none;
+      outline: none;
+      border-radius: 0.35rem;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.15rem 0.1rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Multiple Choice Transparent Farm Theme Tint */
+    .mc-option {
+      background-color: var(--mc-tint);
+      border: 2px solid var(--border-soft);
+      border-radius: 0.9rem;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    .mc-option:hover {
+      background-color: var(--mc-tint-hover);
+      border-color: var(--accent-primary);
+    }
+    .mc-option.selected {
+      border-color: var(--accent-amber);
+      background-color: rgba(217, 145, 38, 0.22);
+    }
+    .mc-option.correct {
+      border-color: #16a34a !important;
+      background-color: rgba(22, 163, 74, 0.2) !important;
+    }
+    .mc-option.incorrect {
+      border-color: #dc2626 !important;
+      background-color: rgba(220, 38, 38, 0.2) !important;
+    }
+
+    /* 3D Tactile Buttons */
+    .btn-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-weight: 800;
+      border-radius: 0.9rem;
+      padding: 0.65rem 1.25rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+      border: 2px solid transparent;
+      text-align: center;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+    .btn-3d:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #52a35f, #35753f);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #214d28, 0 8px 14px rgba(0, 0, 0, 0.18);
+    }
+    .btn-green:active:not(:disabled) {
+      box-shadow: 0 1px 0 #214d28;
+    }
+
+    .btn-amber {
+      background: linear-gradient(180deg, #f2b441, #c98018);
+      color: #1f1707;
+      box-shadow: 0 5px 0 #8f580d, 0 8px 14px rgba(0, 0, 0, 0.18);
+    }
+    .btn-amber:active:not(:disabled) {
+      box-shadow: 0 1px 0 #8f580d;
+    }
+
+    .btn-red {
+      background: linear-gradient(180deg, #d95d4c, #a83728);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #702116, 0 8px 14px rgba(0, 0, 0, 0.18);
+    }
+    .btn-red:active:not(:disabled) {
+      box-shadow: 0 1px 0 #702116;
+    }
+
+    .btn-sky {
+      background: linear-gradient(180deg, #4da3de, #2c74a8);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #1b4b6e, 0 8px 14px rgba(0, 0, 0, 0.18);
+    }
+    .btn-sky:active:not(:disabled) {
+      box-shadow: 0 1px 0 #1b4b6e;
+    }
+
+    .btn-neutral {
+      background: linear-gradient(180deg, #e5e9e2, #c5cfc0);
+      color: #1f2e21;
+      box-shadow: 0 5px 0 #8f9c8a, 0 6px 10px rgba(0, 0, 0, 0.12);
+    }
+    html.dark .btn-neutral {
+      background: linear-gradient(180deg, #3c5441, #293b2d);
+      color: #f3f7f2;
+      box-shadow: 0 5px 0 #162119, 0 6px 10px rgba(0, 0, 0, 0.28);
+    }
+    .btn-neutral:active:not(:disabled) {
+      box-shadow: 0 1px 0 #667362;
+    }
+
+    /* 3D Flashcard Flip */
+    .flashcard-scene {
+      perspective: 1200px;
+      width: 100%;
+      max-width: 520px;
+      height: 310px;
+      margin: 0 auto;
+    }
+    .flashcard-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1.0);
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.75rem;
+      text-align: center;
+      box-shadow: 0 14px 30px -10px rgba(0,0,0,0.22);
+    }
+    .flashcard-front {
+      background: linear-gradient(145deg, #4b8f55, #2f6137);
+      color: #ffffff;
+      border: 4px solid #f0b44c;
+    }
+    .flashcard-back {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 4px solid #3d7a47;
+      transform: rotateY(180deg);
+    }
+
+    /* Puzzle Grid (7x4 = 28 pieces) */
+    .puzzle-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      width: 100%;
+      max-width: 700px;
+      aspect-ratio: 7 / 4;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 4px;
+      border-radius: 0.9rem;
+      margin: 0 auto;
+    }
+    .puzzle-piece {
+      width: 100%;
+      height: 100%;
+      border-radius: 0.35rem;
+      cursor: grab;
+      background-repeat: no-repeat;
+      background-size: 700% 400%;
+      border: 2px solid rgba(255,255,255,0.45);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      position: relative;
+    }
+    .puzzle-piece.selected-piece {
+      border-color: #facc15 !important;
+      transform: scale(0.94);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.7);
+      z-index: 5;
+    }
+    .puzzle-piece.correct-piece {
+      border-color: #22c55e !important;
+    }
+
+    /* Word Search Grid */
+    .ws-grid {
+      display: grid;
+      grid-template-columns: repeat(18, minmax(0, 1fr));
+      gap: 2px;
+      user-select: none;
+      touch-action: none;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .ws-cell {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: clamp(0.6rem, 1.5vw, 0.95rem);
+      border-radius: 0.3rem;
+      background-color: var(--mc-tint);
+      color: var(--text-main);
+      cursor: pointer;
+      border: 1px solid var(--border-soft);
+      transition: background-color 0.1s ease, transform 0.1s ease;
+    }
+    .ws-cell.selecting {
+      background-color: #f59e0b !important;
+      color: #111827 !important;
+      transform: scale(1.06);
+    }
+
+    /* Syntax Chips */
+    .word-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.75rem;
+      background: linear-gradient(180deg, #f0b44c, #d99126);
+      color: #1e1607;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 3px 0 #8f580d;
+      margin: 0.2rem;
+    }
+    .word-chip:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #8f580d;
+    }
+    .drop-zone {
+      min-height: 54px;
+      padding: 0.5rem;
+      border-radius: 0.85rem;
+      background-color: var(--mc-tint);
+      border: 2px dashed var(--accent-primary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    /* Media styling */
+    .media-frame {
+      width: 100%;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 3px solid var(--border-soft);
+      background-color: rgba(0,0,0,0.06);
+    }
+    .media-frame img,
+    .media-frame video {
+      width: 100%;
+      height: auto;
+      max-height: 580px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .media-frame-full {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: none;
+      border-radius: 0.75rem;
+      background-color: transparent;
+    }
+    .media-frame-full img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
+      display: block;
+      margin: 0;
+    }
+
+    .locked-input {
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    /* Print Styles */
+    @media print {
+      @page { margin: 12mm; }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header, .no-print, .section-nav, .activity-section:not(#section-results) {
+        display: none !important;
+      }
+      #section-results {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+      .card-surface {
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      main {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 shadow-md no-print" style="background-color: var(--bg-card); border-bottom: 3px solid var(--accent-primary);">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background: linear-gradient(135deg, #52a35f, #d99126);">
+            🚜
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-xl font-black leading-tight truncate">
+              Mr. Rocha’s English Class: Farm Animals A2
+            </h1>
+            <p id="header-section-label" class="text-xs font-bold" style="color: var(--text-muted);">
+              Welcome &amp; Introduction
+            </p>
+          </div>
+        </div>
+
+        <!-- Header Controls -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="theme-toggle" onclick="toggleTheme()" class="btn-3d btn-neutral text-xs sm:text-sm !py-2 !px-3" title="Toggle Light / Dark Mode">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-text" class="hidden sm:inline">Dark Mode</span>
+          </button>
+          <button onclick="openResults()" class="btn-3d btn-amber text-xs sm:text-sm !py-2 !px-3" title="Submit and view results at any time">
+            📊 <span>Submit &amp; Results</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="flex-1 h-3.5 rounded-full overflow-hidden" style="background-color: var(--mc-tint); border: 1px solid var(--border-soft);">
+          <div id="overall-progress-bar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: linear-gradient(90deg, #3d7a47, #d99126, #b84233);"></div>
+        </div>
+        <span id="overall-progress-text" class="text-xs font-black whitespace-nowrap" style="color: var(--text-muted);">
+          0 / 12 Checked (0%)
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Worksheet Container -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== INTRO SECTION ==================== -->
+    <section id="section-0" class="activity-section space-y-6">
+      <div class="card-surface p-5 sm:p-8 space-y-6">
+        <div class="text-center space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider text-white" style="background-color: var(--accent-primary);">
+            Interactive A2 English Worksheet
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black">Welcome to the Farm! 🌾</h2>
+          <p class="text-sm sm:text-base max-w-2xl mx-auto font-semibold" style="color: var(--text-muted);">
+            Type your full name and choose today’s date from the calendar below. Complete all 12 fun farm activities, check your answers along the way, and click <strong>Submit &amp; Results</strong> anytime to see your colorful report!
+          </p>
+        </div>
+
+        <!-- Name & Date Inputs with Shiny Border -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
+          <div>
+            <label for="student-name" class="block text-sm font-black mb-2">👤 Student Name:</label>
+            <div class="shiny-box">
+              <input type="text" id="student-name" placeholder="Type your full name here..." />
+            </div>
+          </div>
+          <div>
+            <label for="student-date" class="block text-sm font-black mb-2">📅 Date:</label>
+            <div class="shiny-box">
+              <input type="date" id="student-date" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Image1 (Only shown in Introduction) -->
+        <div class="media-frame">
+          <img src="Image1.jpg" alt="Farm introduction illustration (Image1.jpg)"
+            onerror="handleMediaFallback(this, 'Image1.jpg', '🌾 Farm Introduction Image', 'Place Image1.jpg in the same folder as this HTML file.')" />
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 pt-2 section-nav">
+          <button onclick="goToSection(1)" class="btn-3d btn-green text-base sm:text-lg !px-8 !py-3">
+            Start Activity 1 ➜
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 1: VIDEO DISCUSSION ==================== -->
+    <section id="section-1" class="activity-section hidden space-y-6">
+      <div class="card-surface p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full text-white" style="background-color: #b84233;">Activity 1 of 12</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-2">🎬 Video Discussion</h2>
+          </div>
+          <span id="badge-1" class="text-xs font-black px-3 py-1 rounded-full" style="background-color: var(--mc-tint);">Not Checked</span>
+        </div>
+
+        <p class="font-bold text-base">Watch the video. Tell Mr. Rocha about the video. Write 5 sentences.</p>
+
+        <!-- Video1 -->
+        <div class="media-frame bg-black/90">
+          <video id="video1" controls class="w-full" style="max-height: 500px;"
+            onerror="handleMediaFallback(this, 'Video1.mp4', '🎥 Video Discussion (Video1.mp4)', 'Place Video1.mp4 in the same folder as this HTML file.')">
+            <source src="Video1.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <!-- Sample Sentence -->
+        <div class="p-4 rounded-xl border-l-4 font-semibold" style="background-color: var(--mc-tint); border-color: var(--accent-amber);">
+          <span class="font-black" style="color: var(--accent-amber);">Sample Sentence (CEFR A2):</span>
+          “In the video, I can see a farmer using a big red tractor in the field.”
+        </div>
+
+        <!-- 5 Sentence Inputs -->
+        <div id="act1-inputs" class="space-y-3"></div>
+
+        <div id="act1-feedback" class="hidden p-4 rounded-xl font-bold"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t section-nav" style="border-color: var(--border-soft);">
+          <button onclick="goToSection(0)" class="btn-3d btn-neutral">⬅ Previous</button>
+          <button id="check-btn-1" onclick="checkActivity1()" class="btn-3d btn-green">✅ Check Answers</button>
+          <button onclick="goToSection(2)" class="btn-3d btn-sky">Next ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 2: VOCABULARY FLASHCARDS ==================== -->
+    <section id="section-2" class="activity-section hidden space-y-6">
+      <div class="card-surface p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full text-white" style="background-color: #d99126;">Activity 2 of 12</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-2">🃏 Vocabulary Flashcards</h2>
+          </div>
+          <span id="badge-2" class="text-xs font-black px-3 py-1 rounded-full" style="background-color: var(--mc-tint);">Not Checked</span>
+        </div>
+
+        <p class="font-bold">Study one flashcard at a time. Click <strong>Turn Card Over</strong> to see the picture, sample sentence, and hear the word read aloud!</p>
+
+        <div class="text-center font-black text-lg" id="fc-counter">Card 1 / 20</div>
+
+        <!-- 3D Flip Card -->
+        <div class="flashcard-scene">
+          <div id="flashcard-inner" class="flashcard-inner">
+            <div class="flashcard-face flashcard-front">
+              <div class="text-xs uppercase tracking-widest font-bold opacity-90 mb-3">Farm Equipment</div>
+              <div id="fc-word" class="text-4xl sm:text-5xl font-black">Tractor</div>
+              <div class="mt-4 text-sm opacity-90 font-semibold">Click “Turn Card Over” below 👇</div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div id="fc-emoji" class="text-6xl mb-3">🚜</div>
+              <div id="fc-back-word" class="text-2xl font-black mb-2" style="color: var(--accent-primary);">Tractor</div>
+              <p id="fc-sentence" class="text-base sm:text-lg font-bold max-w-md">
+                A farmer uses a tractor to pull heavy equipment.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flashcard Controls -->
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="prevCard()" class="btn-3d btn-neutral">⬅ Previous Card</button>
+          <button onclick="flipCard()" class="btn-3d btn-amber">🔄 Turn Card Over</button>
+          <button onclick="speakCurrentCard()" class="btn-3d btn-sky">🔊 Hear Word</button>
+          <button onclick="nextCard()" class="btn-3d btn-neutral">Next Card ➜</button>
+        </div>
+
+        <div class="text-center text-sm font-bold" style="color: var(--text-muted);" id="fc-reviewed-info">
+          Reviewed: 1 / 20 cards
+        </div>
+
+        <div id="act2-feedback" class="hidden p-4 rounded-xl font-bold"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t section-nav" style="border-color: var(--border-soft);">
+          <button onclick="goToSection(1)" class="btn-3d btn-neutral">⬅ Previous</button>
+          <button id="check-btn-2" onclick="checkActivity2()" class="btn-3d btn-green">✅ Check / Mark Reviewed</button>
+          <button onclick="goToSection(3)" class="btn-3d btn-sky">Next ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 3: COMIC ==================== -->
+    <section id="section-3" class="activity-section hidden space-y-6">
+      <div class="card-surface p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full text-white" style="background-color: #3b82b6;">Activity 3 of 12</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-2">💬 Comic Story</h2>
+          </div>
+          <span id="badge-3" class="text-xs font-black px-3 py-1 rounded-full" style="background-color: var(--mc-tint);">Not Checked</span>
+        </div>
+
+        <p class="font-bold">Read the story from Image2 and write 8 sentences.</p>
+
+        <div class="-mx-5 sm:-mx-8">
+          <div class="media-frame-full">
+            <img src="Image2.jpg" alt="Farm comic story (Image2.jpg)"
+              onerror="handleMediaFallback(this, 'Image2.jpg', '📖 Comic Story (Image2.jpg)', 'Place Image2.jpg in the same folder as this HTML file.')" />
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl border-l-4 font-semibold" style="background-color: var(--mc-tint); border-color: var(--accent-amber);">
+          <span class="font-black" style="color: var(--accent-amber);">Sample Sentence:</span>
+          “The boy helps his uncle on the farm.”
+        </div>
+
+        <div id="act3-inputs" class="space-y-3"></div>
+        <div id="act3-feedback" class="hidden p-4 rounded-xl font-bold"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t section-nav" style="border-color: var(--border-soft);">
+          <button onclick="goToSection(2)" class="btn-3d btn-neutral">⬅ Previous</button>
+          <button id="check-btn-3" onclick="checkActivity3()" class="btn-3d btn-green">✅ Check Answers</button>
+          <button onclick="goToSection(4)" class="btn-3d btn-sky">Next ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 4: CONVERSATION ==================== -->
+    <section id="section-4" class="activity-section hidden space-y-6">
+      <div class="card-surface p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full text-white" style="background-color: #3d7a47;">Activity 4 of 12</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-2">🗣️ Conversation (Pre-A1)</h2>
+          </div>
+          <span id="badge-4" class="text-xs font-black px-3 py-1 rounded-full" style="background-color: var(--mc-tint);">Not Checked</span>
+        </div>
+
+        <p class="font-bold">Two 15-year-old boys are visiting a farm. Read Student A’s part and choose the matching response for Student B from each dropdown. Used answers are marked so you can keep track!</p>
+
+        <div class="media-frame">
+          <img src="Image3.jpg" alt="Two boys on a farm conversation (Image3.jpg)"
+            onerror="handleMediaFallback(this, 'Image3.jpg', '🗣️ Conversation Image (Image3.jpg)', 'Place Image3.jpg in the same folder as this HTML file.')" />
+        </div>
+
+        <div id="act4-container" class="space-y-4"></div>
+        <div id="act4-feedback" class="hidden p-4 rounded-xl font-bold"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t section-nav" style="border-color: var(--border-soft);">
+          <button onclick="goToSection(3)" class="btn-3d btn-neutral">⬅ Previous</button>
+          <button id="check-btn-4" onclick="checkActivity4()" class="btn-3d btn-green">✅ Check Answers</button>
+          <button onclick="goToSection(5)" class="btn-3d btn-sky">Next ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 5: VOCABULARY LISTEN & REPEAT ==================== -->
+    <section id="section-5" class="activity-section hidden space-y-6">
+      <div class="card-surface p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full text-white" style="background-color: #b84233;">Activity 5 of 12</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-2">🔊 Vocabulary: Listen and Repeat</h2>
+          </div>
+          <span id="badge-5" class="text-xs font-black px-3 py-1 rounded-full" style="background-color: var(--mc-tint);">Not Checked</span>
+        </div>
+
+        <p class="font-bold">Click the audio button for each word to hear it in a simple sentence. Repeat out loud and check the box after practicing!</p>
+
+        <div class="-mx-5 sm:-mx-8">
+          <div class="media-frame-full">
+            <img src="Image4.jpg" alt="Farm vocabulary poster (Image4.jpg)"
+              onerror="handleMediaFallback(this, 'Image4.jpg', '🛠️ Vocabulary Poster (Image4.jpg)', 'Place Image4.jpg in the same folder as this HTML file.')" />
+          </div>
+        </div>
+
+        <div id="act5-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <div id="act5-feedback" class="hidden p-4 rounded-xl font-bold"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t section-nav" style="border-color: var(--border-soft);">
+          <button onclick="goToSection(4)" class="btn-3d btn-neutral">⬅ Previous</button>
+          <button id="check-btn-5" onclick="checkActivity5()" class="btn-3d btn-green">✅ Check Answers</button>
+          <button onclick="goToSection(6)" class="btn-3d btn-sky">Next ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 6: BRAIN BREAK (28-PIECE PUZZLE) ==================== -->
+    <section id="section-6" class="activity-section hidden space-y-6">
+      <div class="card-surface p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full text-white" style="background-color: #d99126;">Activity 6 of 12</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-2">🧩 Brain Break: 28-Piece Puzzle</h2>
+          </div>
+          <span id="badge-6" class="text-xs font-black px-3 py-1 rounded-full" style="background-color: var(--mc-tint);">Not Checked</span>
+        </div>
+
+        <p class="font-bold">Drag and drop (or tap two pieces to swap on mobile/tablet) to rebuild the farm image! There are 28 unnumbered pieces.</p>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl" style="background-color: var(--mc-tint);">
+          <div class="font-black text-lg">⏱️ Timer: <span id="puzzle-timer">00:00</span></div>
+          <button onclick="resetPuzzle()" class="btn-3d btn-amber text-sm !py-2">🔄 Do Again (Reshuffle)</button>
+        </div>
+
+        <!-- Target Reference -->
+        <div class="text-center">
+          <div class="text-xs font-black uppercase tracking-wider mb-1" style="color: var(--text-muted);">Target Image (Image5.jpg)</div>
+          <img id="puzzle-target-img" src="Image5.jpg" alt="Target puzzle image" class="mx-auto rounded-lg border-2 shadow-sm max-h-36 object-contain" style="border-color: var(--border-soft);"
+            onerror="usePuzzleFallbackImage()" />
+        </div>
+
+        <!-- Interactive 7x4 Puzzle Board -->
+        <div id="puzzle-grid" class="puzzle-grid"></div>
+
+        <div id="act6-feedback" class="hidden p-4 rounded-xl font-bold"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t section-nav" style="border-color: var(--border-soft);">
+          <button onclick="goToSection(5)" class="btn-3d btn-neutral">⬅ Previous</button>
+          <button id="check-btn-6" onclick="checkActivity6()" class="btn-3d btn-green">✅ Check Puzzle</button>
+          <button onclick="goToSection(7)" class="btn-3d btn-sky">Next ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 7: READING COMPREHENSION ==================== -->
+    <section id="section-7" class="activity-section hidden space-y-6">
+      <div class="card-surface p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full text-white" style="background-color: #3b82b6;">Activity 7 of 12</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-2">📚 Reading Comprehension</h2>
+          </div>
+          <span id="badge-7" class="text-xs font-black px-3 py-1 rounded-full" style="background-color: var(--mc-tint);">Not Checked</span>
+        </div>
+
+        <p class="font-bold">Listen and read. Select the correct answer.</p>
+
+        <div class="media-frame">
+          <img src="Image6.jpg" alt="A Day of Learning on the Farm (Image6.jpg)"
+            onerror="handleMediaFallback(this, 'Image6.jpg', '📖 Reading Image (Image6.jpg)', 'Place Image6.jpg in the same folder as this HTML file.')" />
+        </div>
+
+        <!-- Audio9 -->
+        <div class="p-4 rounded-xl flex flex-wrap items-center gap-3" style="background-color: var(--mc-tint);">
+          <span class="font-black text-sm">🎧 Listen to the Story (Audio9.mp3):</span>
+          <audio controls src="Audio9.mp3" class="flex-1 min-w-[200px]"></audio>
+        </div>
+
+        <!-- Full Story Text -->
+        <article class="p-5 sm:p-6 rounded-2xl border space-y-3 text-base leading-relaxed font-medium" style="background-color: var(--bg-page); border-color: var(--border-soft);">
+          <h3 class="text-xl sm:text-2xl font-black text-center" style="color: var(--accent-primary);">A Day of Learning on the Farm</h3>
+          <p>Last Saturday, Mariano visited his uncle's farm in the countryside. Mariano was eleven years old, and he loved animals. However, he did not know much about farm equipment and tools. His uncle, Mr. Garcia, was happy to teach him.</p>
+          <p>When Mariano arrived, he saw a big red tractor.</p>
+          <p>"What is that tractor used for?" Mariano asked.</p>
+          <p>"We use tractors to pull heavy equipment and work in the fields," his uncle explained.</p>
+          <p>Next, they walked to a small building where Mr. Garcia kept his tools. Mariano saw a shovel, a rake, a hoe, and a pitchfork.</p>
+          <p>"A shovel is used to dig holes," said his uncle. "A rake is used to collect leaves, and a hoe helps us remove weeds from the soil."</p>
+          <p>"What about the pitchfork?" Mariano asked.</p>
+          <p>"We use it to move hay and straw."</p>
+          <p>Mariano also noticed a wheelbarrow near the door. His uncle explained that farmers used wheelbarrows to carry soil, plants, and other heavy things.</p>
+          <p>Later, they went to the fields. Mariano saw a plow behind the tractor.</p>
+          <p>"The plow turns the soil before we plant seeds," explained Mr. Garcia.</p>
+          <p>They also saw a seed planter. This machine put seeds into the ground in straight rows.</p>
+          <p>Near the vegetable garden, Mariano found a watering can, a hose, and a sprinkler. His uncle explained that farmers used these tools to give water to plants.</p>
+          <p>Then, they visited the animals. Mariano saw cows eating from a feeding trough. His uncle showed him a milking machine, which farmers used to collect milk from cows.</p>
+          <p>Inside the barn, they found several buckets and a ladder. The buckets were used to carry water and animal food. The ladder helped farmers reach high places.</p>
+          <p>Outside, Mariano noticed a tall silo.</p>
+          <p>"We use silos to store grain and animal food," his uncle said.</p>
+          <p>Before leaving, Mariano saw a scarecrow in the cornfield. It helped keep birds away from the crops.</p>
+          <p>Finally, his uncle showed him a large harvester. Farmers used this machine to collect crops when they were ready.</p>
+          <p>At the end of the day, Mariano was tired but excited. He had learned about many different tools and machines.</p>
+          <p>"Now I understand why farmers need so much equipment!" Mariano said.</p>
+          <p>His uncle smiled. "Every tool has a special job. Farming is hard work, but it is very important."</p>
+          <p>Mariano thanked his uncle and promised to visit the farm again soon.</p>
+        </article>
+
+        <!-- 6 Multiple Choice Questions -->
+        <div id="act7-questions" class="space-y-5"></div>
+        <div id="act7-feedback" class="hidden p-4 rounded-xl font-bold"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t section-nav" style="border-color: var(--border-soft);">
+          <button onclick="goToSection(6)" class="btn-3d btn-neutral">⬅ Previous</button>
+          <button id="check-btn-7" onclick="checkActivity7()" class="btn-3d btn-green">✅ Check Answers</button>
+          <button onclick="goToSection(8)" class="btn-3d btn-sky">Next ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 8: WORD COMPLETION ==================== -->
+    <section id="section-8" class="activity-section hidden space-y-6">
+      <div class="card-surface p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full text-white" style="background-color: #3d7a47;">Activity 8 of 12</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-2">✍️ Word Completion</h2>
+          </div>
+          <span id="badge-8" class="text-xs font-black px-3 py-1 rounded-full" style="background-color: var(--mc-tint);">Not Checked</span>
+        </div>
+
+        <p class="font-bold">Write the <strong>2 missing letters</strong> in each box to complete the 3 words in every sentence.</p>
+
+        <div id="act8-sentences" class="space-y-4"></div>
+        <div id="act8-feedback" class="hidden p-4 rounded-xl font-bold"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t section-nav" style="border-color: var(--border-soft);">
+          <button onclick="goToSection(7)" class="btn-3d btn-neutral">⬅ Previous</button>
+          <button id="check-btn-8" onclick="checkActivity8()" class="btn-3d btn-green">✅ Check Answers</button>
+          <button onclick="goToSection(9)" class="btn-3d btn-sky">Next ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 9: DESCRIBING A FARM ==================== -->
+    <section id="section-9" class="activity-section hidden space-y-6">
+      <div class="card-surface p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full text-white" style="background-color: #b84233;">Activity 9 of 12</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-2">🖼️ Describing a Farm</h2>
+          </div>
+          <span id="badge-9" class="text-xs font-black px-3 py-1 rounded-full" style="background-color: var(--mc-tint);">Not Checked</span>
+        </div>
+
+        <p class="font-bold">Look carefully at Image7 and write 8 sentences describing what you see.</p>
+
+        <div class="media-frame">
+          <img src="Image7.jpg" alt="Farm scene to describe (Image7.jpg)"
+            onerror="handleMediaFallback(this, 'Image7.jpg', '🌅 Farm Scene (Image7.jpg)', 'Place Image7.jpg in the same folder as this HTML file.')" />
+        </div>
+
+        <div id="act9-inputs" class="space-y-3"></div>
+        <div id="act9-feedback" class="hidden p-4 rounded-xl font-bold"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t section-nav" style="border-color: var(--border-soft);">
+          <button onclick="goToSection(8)" class="btn-3d btn-neutral">⬅ Previous</button>
+          <button id="check-btn-9" onclick="checkActivity9()" class="btn-3d btn-green">✅ Check Answers</button>
+          <button onclick="goToSection(10)" class="btn-3d btn-sky">Next ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 10: DICTATION ==================== -->
+    <section id="section-10" class="activity-section hidden space-y-6">
+      <div class="card-surface p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full text-white" style="background-color: #d99126;">Activity 10 of 12</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-2">🎧 Dictation</h2>
+          </div>
+          <span id="badge-10" class="text-xs font-black px-3 py-1 rounded-full" style="background-color: var(--mc-tint);">Not Checked</span>
+        </div>
+
+        <p class="font-bold">Listen and write the exact sentence you hear. You can use the Audio player (Audio1–Audio8) or the Voice backup button.</p>
+
+        <div class="media-frame">
+          <img src="Image8.jpg" alt="Dictation farm equipment illustration (Image8.jpg)"
+            onerror="handleMediaFallback(this, 'Image8.jpg', '🎧 Dictation Image (Image8.jpg)', 'Place Image8.jpg in the same folder as this HTML file.')" />
+        </div>
+
+        <div id="act10-items" class="space-y-4"></div>
+        <div id="act10-feedback" class="hidden p-4 rounded-xl font-bold"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t section-nav" style="border-color: var(--border-soft);">
+          <button onclick="goToSection(9)" class="btn-3d btn-neutral">⬅ Previous</button>
+          <button id="check-btn-10" onclick="checkActivity10()" class="btn-3d btn-green">✅ Check Answers</button>
+          <button onclick="goToSection(11)" class="btn-3d btn-sky">Next ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 11: SYNTAX ==================== -->
+    <section id="section-11" class="activity-section hidden space-y-6">
+      <div class="card-surface p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full text-white" style="background-color: #3b82b6;">Activity 11 of 12</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-2">🔀 Syntax: Sentence Builder</h2>
+          </div>
+          <span id="badge-11" class="text-xs font-black px-3 py-1 rounded-full" style="background-color: var(--mc-tint);">Not Checked</span>
+        </div>
+
+        <p class="font-bold">Drag and drop (or tap!) the words into the box to build each complete sentence. Click <strong>🔊</strong> to hear the sentence read aloud.</p>
+
+        <div id="act11-items" class="space-y-5"></div>
+        <div id="act11-feedback" class="hidden p-4 rounded-xl font-bold"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t section-nav" style="border-color: var(--border-soft);">
+          <button onclick="goToSection(10)" class="btn-3d btn-neutral">⬅ Previous</button>
+          <button id="check-btn-11" onclick="checkActivity11()" class="btn-3d btn-green">✅ Check Answers</button>
+          <button onclick="goToSection(12)" class="btn-3d btn-sky">Next ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 12: WORD SEARCH ==================== -->
+    <section id="section-12" class="activity-section hidden space-y-6">
+      <div class="card-surface p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full text-white" style="background-color: #3d7a47;">Activity 12 of 12</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-2">🔎 Word Search</h2>
+          </div>
+          <span id="badge-12" class="text-xs font-black px-3 py-1 rounded-full" style="background-color: var(--mc-tint);">Not Checked</span>
+        </div>
+
+        <p class="font-bold">Find all 23 words! Words can be horizontal, vertical, diagonal, forwards, or backwards — and several words overlap. Click the first letter and drag to (or tap) the last letter.</p>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl" style="background-color: var(--mc-tint);">
+          <div class="font-black text-lg">⏱️ Timer: <span id="ws-timer">00:00</span></div>
+          <div class="font-black">Found: <span id="ws-found-count">0</span> / 23</div>
+          <button onclick="initWordSearch()" class="btn-3d btn-amber text-sm !py-2">🔄 Reset Grid</button>
+        </div>
+
+        <!-- Word Search Grid -->
+        <div class="overflow-x-auto pb-2">
+          <div id="ws-grid" class="ws-grid"></div>
+        </div>
+
+        <!-- Word Bank -->
+        <div>
+          <h3 class="text-sm font-black uppercase tracking-wider mb-2" style="color: var(--text-muted);">Words to Find:</h3>
+          <div id="ws-word-bank" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="act12-feedback" class="hidden p-4 rounded-xl font-bold"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t section-nav" style="border-color: var(--border-soft);">
+          <button onclick="goToSection(11)" class="btn-3d btn-neutral">⬅ Previous</button>
+          <button id="check-btn-12" onclick="checkActivity12()" class="btn-3d btn-green">✅ Check Answers</button>
+          <button onclick="openResults()" class="btn-3d btn-amber text-base">📊 Submit &amp; View Results</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RESULTS & ANALYTICS SECTION ==================== -->
+    <section id="section-results" class="activity-section hidden space-y-6">
+      <div class="card-surface p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b pb-4" style="border-color: var(--border-soft);">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black">🏆 Worksheet Results &amp; Progress Report</h2>
+            <p class="font-bold text-sm mt-1" style="color: var(--text-muted);">
+              Mr. Rocha’s English Class: Farm Animals A2
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button onclick="goToSection(1)" class="btn-3d btn-neutral text-sm">⬅ Back to Activities</button>
+            <button onclick="printResults()" class="btn-3d btn-sky text-sm">🖨️ Print Results</button>
+          </div>
+        </div>
+
+        <!-- Student Info & Overall Score Banner -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl border-2" style="background-color: var(--mc-tint); border-color: var(--accent-primary);">
+            <div class="text-xs font-black uppercase tracking-wider" style="color: var(--text-muted);">Student</div>
+            <div id="res-name" class="text-xl font-black mt-1">Student</div>
+            <div id="res-date" class="text-sm font-bold mt-1" style="color: var(--text-muted);">Date: —</div>
+          </div>
+          <div class="p-4 rounded-2xl border-2 text-center" style="background: linear-gradient(135deg, rgba(61,122,71,0.18), rgba(217,145,38,0.22)); border-color: var(--accent-amber);">
+            <div class="text-xs font-black uppercase tracking-wider" style="color: var(--text-muted);">Overall Score</div>
+            <div id="res-overall-pct" class="text-4xl font-black mt-1">0%</div>
+            <div id="res-stars" class="text-lg mt-0.5">⭐⭐⭐</div>
+          </div>
+          <div class="p-4 rounded-2xl border-2" style="background-color: var(--mc-tint); border-color: var(--accent-red);">
+            <div class="text-xs font-black uppercase tracking-wider" style="color: var(--text-muted);">Feedback</div>
+            <div id="res-feedback-msg" class="text-sm font-bold mt-1 leading-snug">Great start! Keep practicing.</div>
+          </div>
+        </div>
+
+        <!-- Colorful Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="p-4 rounded-2xl border" style="background-color: var(--bg-page); border-color: var(--border-soft);">
+            <h3 class="font-black text-base mb-3 text-center">📊 Activity Scores Bar Chart (%)</h3>
+            <div class="h-64 relative">
+              <canvas id="resultsBarChart"></canvas>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl border" style="background-color: var(--bg-page); border-color: var(--border-soft);">
+            <h3 class="font-black text-base mb-3 text-center">🍩 Overall Mastery Doughnut</h3>
+            <div class="h-64 relative flex items-center justify-center">
+              <canvas id="resultsDoughnutChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colorful Horizontal Breakdown -->
+        <div>
+          <h3 class="text-lg font-black mb-3">📋 Activity-by-Activity Breakdown</h3>
+          <div id="res-breakdown-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- 8 Specific Recommendations -->
+        <div class="p-5 rounded-2xl border-2" style="background-color: var(--mc-tint); border-color: var(--accent-amber);">
+          <h3 class="text-lg font-black mb-3">💡 8 Specific Recommendations for You</h3>
+          <ol id="res-recommendations" class="list-decimal list-inside space-y-2 font-semibold text-sm sm:text-base"></ol>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== GLOBAL STATE ====================
+    const sectionLabels = [
+      'Welcome & Introduction',
+      'Activity 1: Video Discussion',
+      'Activity 2: Vocabulary Flashcards',
+      'Activity 3: Comic Story',
+      'Activity 4: Conversation (Pre-A1)',
+      'Activity 5: Vocabulary Listen & Repeat',
+      'Activity 6: Brain Break (28-Piece Puzzle)',
+      'Activity 7: Reading Comprehension',
+      'Activity 8: Word Completion',
+      'Activity 9: Describing a Farm',
+      'Activity 10: Dictation',
+      'Activity 11: Syntax Sentence Builder',
+      'Activity 12: Word Search'
+    ];
+
+    const activityNames = [
+      'Video Discussion',
+      'Vocabulary Flashcards',
+      'Comic Story',
+      'Conversation',
+      'Vocabulary Audio',
+      'Brain Break Puzzle',
+      'Reading Comprehension',
+      'Word Completion',
+      'Describing a Farm',
+      'Dictation',
+      'Syntax Builder',
+      'Word Search'
+    ];
+
+    const scores = new Array(12).fill(0);       // percentage 0-100
+    const checked = new Array(12).fill(false);  // locked state
+
+    const vocabData = [
+      { word: 'Tractor', emoji: '🚜', sentence: 'A farmer uses a tractor to pull heavy equipment.' },
+      { word: 'Shovel', emoji: '🪏', sentence: 'A farmer uses a shovel to dig holes in the ground.' },
+      { word: 'Rake', emoji: '🧹', sentence: 'A farmer uses a rake to collect leaves and grass.' },
+      { word: 'Hoe', emoji: '⛏️', sentence: 'A farmer uses a hoe to remove weeds from the soil.' },
+      { word: 'Pitchfork', emoji: '🔱', sentence: 'A farmer uses a pitchfork to move hay.' },
+      { word: 'Wheelbarrow', emoji: '🛒', sentence: 'A farmer uses a wheelbarrow to carry soil and plants.' },
+      { word: 'Plow', emoji: '🚜', sentence: 'A farmer uses a plow to turn the soil before planting.' },
+      { word: 'Watering can', emoji: '🚿', sentence: 'A farmer uses a watering can to water small plants.' },
+      { word: 'Hose', emoji: '🐍', sentence: 'A farmer uses a hose to give water to plants.' },
+      { word: 'Bucket', emoji: '🪣', sentence: 'A farmer uses a bucket to carry water or animal food.' },
+      { word: 'Fence', emoji: '🚧', sentence: 'A farmer uses a fence to keep animals in a safe area.' },
+      { word: 'Barn', emoji: '🏚️', sentence: 'A farmer uses a barn to keep animals and store equipment.' },
+      { word: 'Silo', emoji: '🗼', sentence: 'A farmer uses a silo to store grain or animal food.' },
+      { word: 'Scarecrow', emoji: '🧑‍🌾', sentence: 'A farmer uses a scarecrow to keep birds away from crops.' },
+      { word: 'Ladder', emoji: '🪜', sentence: 'A farmer uses a ladder to reach high places.' },
+      { word: 'Milking machine', emoji: '🥛', sentence: 'A farmer uses a milking machine to get milk from cows.' },
+      { word: 'Feeding trough', emoji: '🥣', sentence: 'A farmer uses a feeding trough to give food to animals.' },
+      { word: 'Seed planter', emoji: '🌱', sentence: 'A farmer uses a seed planter to put seeds in the ground.' },
+      { word: 'Sprinkler', emoji: '💦', sentence: 'A farmer uses a sprinkler to water crops.' },
+      { word: 'Harvester', emoji: '🌾', sentence: 'A farmer uses a harvester to collect crops from the fields.' }
+    ];
+
+    // ==================== THEME & NAVIGATION ====================
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-text').textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      if (!document.getElementById('section-results').classList.contains('hidden')) {
+        renderCharts();
+      }
+    }
+
+    function goToSection(idx) {
+      document.querySelectorAll('.activity-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`section-${idx}`);
+      if (target) target.classList.remove('hidden');
+      document.getElementById('header-section-label').textContent = sectionLabels[idx] || '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openResults() {
+      document.querySelectorAll('.activity-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById('section-results').classList.remove('hidden');
+      document.getElementById('header-section-label').textContent = 'Results & Analytics Report';
+      buildResultsView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function printResults() {
+      window.scrollTo(0, 0);
+      setTimeout(() => window.print(), 150);
+    }
+
+    function updateProgress() {
+      const done = checked.filter(Boolean).length;
+      const pct = Math.round((done / 12) * 100);
+      document.getElementById('overall-progress-bar').style.width = pct + '%';
+      document.getElementById('overall-progress-text').textContent = `${done} / 12 Checked (${pct}%)`;
+    }
+
+    function markBadge(actNum, pct) {
+      const idx = actNum - 1;
+      scores[idx] = Math.round(pct);
+      checked[idx] = true;
+      const badge = document.getElementById(`badge-${actNum}`);
+      if (badge) {
+        badge.textContent = `Checked: ${scores[idx]}%`;
+        badge.style.backgroundColor = scores[idx] >= 70 ? '#16a34a' : (scores[idx] >= 40 ? '#d99126' : '#dc2626');
+        badge.style.color = '#ffffff';
+      }
+      const btn = document.getElementById(`check-btn-${actNum}`);
+      if (btn) btn.disabled = true;
+      updateProgress();
+    }
+
+    function showFeedback(elId, msg, isGood) {
+      const el = document.getElementById(elId);
+      el.classList.remove('hidden');
+      el.innerHTML = msg;
+      el.style.backgroundColor = isGood ? 'rgba(22,163,74,0.18)' : 'rgba(217,145,38,0.22)';
+      el.style.border = `2px solid ${isGood ? '#16a34a' : '#d99126'}`;
+    }
+
+    function handleMediaFallback(el, filename, title, subtitle) {
+      const wrap = el.parentElement;
+      if (!wrap) return;
+      wrap.innerHTML = `
+        <div class="p-8 text-center flex flex-col items-center justify-center gap-2" style="background-color: var(--mc-tint); min-height: 180px;">
+          <div class="text-4xl">🖼️</div>
+          <div class="font-black text-lg">${title}</div>
+          <div class="text-sm font-semibold" style="color: var(--text-muted);">${subtitle}</div>
+          <code class="text-xs px-2 py-1 rounded bg-black/10">${filename}</code>
+        </div>
+      `;
+    }
+
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    // ==================== ACTIVITY 1: VIDEO DISCUSSION ====================
+    function initActivity1() {
+      const container = document.getElementById('act1-inputs');
+      container.innerHTML = '';
+      for (let i = 1; i <= 5; i++) {
+        container.innerHTML += `
+          <div>
+            <label class="block text-sm font-black mb-1">Sentence ${i}:</label>
+            <div class="shiny-box">
+              <input type="text" id="act1-s${i}" placeholder="Write sentence ${i} about the video..." />
+            </div>
+          </div>`;
+      }
+    }
+
+    function checkActivity1() {
+      let valid = 0;
+      for (let i = 1; i <= 5; i++) {
+        const inp = document.getElementById(`act1-s${i}`);
+        inp.readOnly = true;
+        inp.classList.add('locked-input');
+        const words = inp.value.trim().split(/\s+/).filter(Boolean).length;
+        if (words >= 3) {
+          valid++;
+          inp.style.backgroundColor = 'rgba(22,163,74,0.16)';
+        } else {
+          inp.style.backgroundColor = 'rgba(220,38,38,0.16)';
+        }
+      }
+      const pct = (valid / 5) * 100;
+      markBadge(1, pct);
+      showFeedback('act1-feedback', `You wrote <strong>${valid} / 5</strong> complete sentences! Score: <strong>${Math.round(pct)}%</strong>.`, pct >= 60);
+    }
+
+    // ==================== ACTIVITY 2: FLASHCARDS ====================
+    let fcIndex = 0;
+    const fcReviewed = new Set([0]);
+
+    function renderFlashcard() {
+      const item = vocabData[fcIndex];
+      document.getElementById('flashcard-inner').classList.remove('is-flipped');
+      document.getElementById('fc-counter').textContent = `Card ${fcIndex + 1} / ${vocabData.length}`;
+      document.getElementById('fc-word').textContent = item.word;
+      document.getElementById('fc-emoji').textContent = item.emoji;
+      document.getElementById('fc-back-word').textContent = item.word;
+      document.getElementById('fc-sentence').textContent = item.sentence;
+      fcReviewed.add(fcIndex);
+      document.getElementById('fc-reviewed-info').textContent = `Reviewed: ${fcReviewed.size} / ${vocabData.length} cards`;
+    }
+
+    function flipCard() {
+      const inner = document.getElementById('flashcard-inner');
+      inner.classList.toggle('is-flipped');
+      if (inner.classList.contains('is-flipped')) {
+        speakText(vocabData[fcIndex].word);
+      }
+    }
+
+    function speakCurrentCard() {
+      speakText(`${vocabData[fcIndex].word}. ${vocabData[fcIndex].sentence}`);
+    }
+
+    function prevCard() {
+      fcIndex = (fcIndex - 1 + vocabData.length) % vocabData.length;
+      renderFlashcard();
+    }
+
+    function nextCard() {
+      fcIndex = (fcIndex + 1) % vocabData.length;
+      renderFlashcard();
+    }
+
+    function checkActivity2() {
+      const pct = (fcReviewed.size / vocabData.length) * 100;
+      markBadge(2, pct);
+      showFeedback('act2-feedback', `Great job! You reviewed <strong>${fcReviewed.size} / ${vocabData.length}</strong> flashcards (${Math.round(pct)}%).`, pct >= 50);
+    }
+
+    // ==================== ACTIVITY 3: COMIC ====================
+    function initActivity3() {
+      const container = document.getElementById('act3-inputs');
+      container.innerHTML = '';
+      for (let i = 1; i <= 8; i++) {
+        container.innerHTML += `
+          <div>
+            <label class="block text-sm font-black mb-1">Sentence ${i}:</label>
+            <div class="shiny-box">
+              <input type="text" id="act3-s${i}" placeholder="Write sentence ${i} about the comic..." />
+            </div>
+          </div>`;
+      }
+    }
+
+    function checkActivity3() {
+      let valid = 0;
+      for (let i = 1; i <= 8; i++) {
+        const inp = document.getElementById(`act3-s${i}`);
+        inp.readOnly = true;
+        inp.classList.add('locked-input');
+        const words = inp.value.trim().split(/\s+/).filter(Boolean).length;
+        if (words >= 3) {
+          valid++;
+          inp.style.backgroundColor = 'rgba(22,163,74,0.16)';
+        } else {
+          inp.style.backgroundColor = 'rgba(220,38,38,0.16)';
+        }
+      }
+      const pct = (valid / 8) * 100;
+      markBadge(3, pct);
+      showFeedback('act3-feedback', `You wrote <strong>${valid} / 8</strong> complete sentences! Score: <strong>${Math.round(pct)}%</strong>.`, pct >= 60);
+    }
+
+    // ==================== ACTIVITY 4: CONVERSATION ====================
+    const convoPairs = [
+      { a: 'Look at that big red machine! What is a tractor for?', b: 'It pulls heavy equipment in the field.' },
+      { a: 'I see a shovel near the door. What do farmers do with it?', b: 'They use a shovel to dig holes in the ground.' },
+      { a: 'There are many dry leaves here. Do we need a rake?', b: 'Yes! A rake collects leaves and grass.' },
+      { a: 'What is that wheelbarrow for?', b: 'It carries heavy soil and plants.' },
+      { a: 'Look at the garden! Why is there a watering can?', b: 'Farmers use it to give water to small plants.' },
+      { a: 'Why is there a tall fence around the cows?', b: 'A fence keeps the animals in a safe area.' },
+      { a: 'What is inside that tall silo?', b: 'It stores grain and animal food.' },
+      { a: 'Why is there a scarecrow in the cornfield?', b: 'It keeps hungry birds away from the crops.' }
+    ];
+    let shuffledBOptions = [];
+
+    function initActivity4() {
+      shuffledBOptions = convoPairs.map((p, idx) => ({ idx, text: p.b })).sort(() => Math.random() - 0.5);
+      const container = document.getElementById('act4-container');
+      container.innerHTML = '';
+      convoPairs.forEach((pair, i) => {
+        const opts = shuffledBOptions.map(o => `<option value="${o.idx}">${o.text}</option>`).join('');
+        container.innerHTML += `
+          <div class="p-4 rounded-2xl border space-y-2" style="background-color: var(--bg-page); border-color: var(--border-soft);">
+            <div class="font-black text-sm" style="color: var(--accent-primary);">👦 Student A:</div>
+            <p class="font-bold text-base">${pair.a}</p>
+            <div class="font-black text-sm pt-1" style="color: var(--accent-amber);">🧑 Student B (Choose response):</div>
+            <div class="shiny-box">
+              <select id="act4-sel-${i}" onchange="updateConvoDropdowns()">
+                <option value="">-- Select Student B’s response --</option>
+                ${opts}
+              </select>
+            </div>
+            <div id="act4-msg-${i}" class="text-xs font-bold hidden"></div>
+          </div>
+        `;
+      });
+    }
+
+    function updateConvoDropdowns() {
+      const chosen = new Map();
+      convoPairs.forEach((_, i) => {
+        const val = document.getElementById(`act4-sel-${i}`).value;
+        if (val !== '') chosen.set(val, i);
+      });
+      convoPairs.forEach((_, i) => {
+        const sel = document.getElementById(`act4-sel-${i}`);
+        Array.from(sel.options).forEach(opt => {
+          if (opt.value === '') return;
+          const baseObj = shuffledBOptions.find(o => String(o.idx) === opt.value);
+          if (!baseObj) return;
+          if (chosen.has(opt.value) && chosen.get(opt.value) !== i) {
+            opt.textContent = `✕ ${baseObj.text} (used)`;
+            opt.style.textDecoration = 'line-through';
+            opt.style.color = '#9ca3af';
+          } else {
+            opt.textContent = baseObj.text;
+            opt.style.textDecoration = 'none';
+            opt.style.color = '';
+          }
+        });
+      });
+    }
+
+    function checkActivity4() {
+      let correct = 0;
+      convoPairs.forEach((pair, i) => {
+        const sel = document.getElementById(`act4-sel-${i}`);
+        const msg = document.getElementById(`act4-msg-${i}`);
+        sel.disabled = true;
+        msg.classList.remove('hidden');
+        if (String(i) === sel.value) {
+          correct++;
+          sel.style.backgroundColor = 'rgba(22,163,74,0.18)';
+          msg.textContent = '✅ Correct!';
+          msg.style.color = '#16a34a';
+        } else {
+          sel.style.backgroundColor = 'rgba(220,38,38,0.18)';
+          msg.textContent = `❌ Correct answer: "${pair.b}"`;
+          msg.style.color = '#dc2626';
+        }
+      });
+      const pct = (correct / convoPairs.length) * 100;
+      markBadge(4, pct);
+      showFeedback('act4-feedback', `You matched <strong>${correct} / ${convoPairs.length}</strong> conversation lines correctly (${Math.round(pct)}%).`, pct >= 70);
+    }
+
+    // ==================== ACTIVITY 5: VOCAB LISTEN & REPEAT ====================
+    function initActivity5() {
+      const list = document.getElementById('act5-list');
+      list.innerHTML = '';
+      vocabData.forEach((item, i) => {
+        list.innerHTML += `
+          <div class="p-3 rounded-xl border flex items-center justify-between gap-2" style="background-color: var(--bg-page); border-color: var(--border-soft);">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <input type="checkbox" id="act5-chk-${i}" class="w-5 h-5 accent-green-600 cursor-pointer shrink-0" />
+              <div class="min-w-0">
+                <div class="font-black text-base">${item.emoji} ${item.word}</div>
+              </div>
+            </div>
+            <button onclick="speakText('${item.sentence.replace(/'/g, "\\'")}')" class="btn-3d btn-sky text-xs !py-1.5 !px-3 shrink-0">
+              🔊 Listen
+            </button>
+          </div>
+        `;
+      });
+    }
+
+    function checkActivity5() {
+      let count = 0;
+      vocabData.forEach((_, i) => {
+        const chk = document.getElementById(`act5-chk-${i}`);
+        if (chk.checked) count++;
+        chk.disabled = true;
+      });
+      const pct = (count / vocabData.length) * 100;
+      markBadge(5, pct);
+      showFeedback('act5-feedback', `You practiced <strong>${count} / ${vocabData.length}</strong> vocabulary words (${Math.round(pct)}%).`, pct >= 60);
+    }
+
+    // ==================== ACTIVITY 6: 28-PIECE PUZZLE ====================
+    const PUZZLE_COLS = 7, PUZZLE_ROWS = 4, PUZZLE_TOTAL = 28;
+    let puzzleOrder = [];
+    let selectedPiecePos = null;
+    let puzzleTimerInt = null;
+    let puzzleSeconds = 0;
+    let puzzleImgUrl = 'Image5.jpg';
+
+    function usePuzzleFallbackImage() {
+      const c = document.createElement('canvas');
+      c.width = 700; c.height = 400;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 0, 400);
+      g.addColorStop(0, '#5bb5f0'); g.addColorStop(0.55, '#bde4ff'); g.addColorStop(0.56, '#4c9944'); g.addColorStop(1, '#2f6e2d');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 700, 400);
+      ctx.fillStyle = '#ffd54f'; ctx.beginPath(); ctx.arc(600, 80, 42, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#b84233'; ctx.fillRect(180, 150, 220, 140);
+      ctx.beginPath(); ctx.moveTo(160, 150); ctx.lineTo(290, 70); ctx.lineTo(420, 150); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(250, 210, 80, 80);
+      ctx.font = 'bold 48px sans-serif'; ctx.fillText('🚜', 470, 275); ctx.fillText('🌾', 90, 280);
+      puzzleImgUrl = c.toDataURL();
+      document.getElementById('puzzle-target-img').src = puzzleImgUrl;
+      renderPuzzle();
+    }
+
+    function startPuzzleTimer() {
+      clearInterval(puzzleTimerInt);
+      puzzleSeconds = 0;
+      document.getElementById('puzzle-timer').textContent = '00:00';
+      puzzleTimerInt = setInterval(() => {
+        puzzleSeconds++;
+        const m = String(Math.floor(puzzleSeconds / 60)).padStart(2, '0');
+        const s = String(puzzleSeconds % 60).padStart(2, '0');
+        document.getElementById('puzzle-timer').textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function resetPuzzle() {
+      if (checked[5]) return;
+      puzzleOrder = Array.from({ length: PUZZLE_TOTAL }, (_, i) => i);
+      for (let i = puzzleOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [puzzleOrder[i], puzzleOrder[j]] = [puzzleOrder[j], puzzleOrder[i]];
+      }
+      selectedPiecePos = null;
+      renderPuzzle();
+      startPuzzleTimer();
+    }
+
+    function renderPuzzle() {
+      const grid = document.getElementById('puzzle-grid');
+      grid.innerHTML = '';
+      puzzleOrder.forEach((pieceId, pos) => {
+        const div = document.createElement('div');
+        div.className = 'puzzle-piece';
+        const col = pieceId % PUZZLE_COLS;
+        const row = Math.floor(pieceId / PUZZLE_COLS);
+        div.style.backgroundImage = `url("${puzzleImgUrl}")`;
+        div.style.backgroundPosition = `${(col / (PUZZLE_COLS - 1)) * 100}% ${(row / (PUZZLE_ROWS - 1)) * 100}%`;
+        div.draggable = !checked[5];
+        if (selectedPiecePos === pos) div.classList.add('selected-piece');
+        if (checked[5] && pieceId === pos) div.classList.add('correct-piece');
+
+        div.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', String(pos)));
+        div.addEventListener('dragover', e => e.preventDefault());
+        div.addEventListener('drop', e => {
+          e.preventDefault();
+          const fromPos = Number(e.dataTransfer.getData('text/plain'));
+          swapPuzzlePieces(fromPos, pos);
+        });
+        div.addEventListener('click', () => {
+          if (checked[5]) return;
+          if (selectedPiecePos === null) {
+            selectedPiecePos = pos;
+            renderPuzzle();
+          } else {
+            swapPuzzlePieces(selectedPiecePos, pos);
+            selectedPiecePos = null;
+          }
+        });
+        grid.appendChild(div);
+      });
+    }
+
+    function swapPuzzlePieces(a, b) {
+      if (checked[5] || a === b) return;
+      [puzzleOrder[a], puzzleOrder[b]] = [puzzleOrder[b], puzzleOrder[a]];
+      renderPuzzle();
+    }
+
+    function checkActivity6() {
+      clearInterval(puzzleTimerInt);
+      let correct = 0;
+      puzzleOrder.forEach((pieceId, pos) => { if (pieceId === pos) correct++; });
+      const pct = (correct / PUZZLE_TOTAL) * 100;
+      markBadge(6, pct);
+      renderPuzzle();
+      showFeedback('act6-feedback', `You placed <strong>${correct} / ${PUZZLE_TOTAL}</strong> pieces in the right spot (${Math.round(pct)}%)!`, pct >= 70);
+    }
+
+    // ==================== ACTIVITY 7: READING COMPREHENSION ====================
+    const rcQuestions = [
+      { q: '1. Why did Mariano visit his uncle\'s farm?', opts: ['A) To buy a new tractor', 'B) To sell vegetables', 'C) To learn about farming', 'D) To build a new barn'], ans: 2 },
+      { q: '2. What is a shovel used for?', opts: ['A) Digging holes in the ground', 'B) Collecting milk from cows', 'C) Cutting crops in the fields', 'D) Giving food to chickens'], ans: 0 },
+      { q: '3. What is the difference between a rake and a hoe?', opts: ['A) A rake waters plants, and a hoe carries soil.', 'B) A rake collects milk, and a hoe moves hay.', 'C) A rake plants seeds, and a hoe collects crops.', 'D) A rake collects leaves, and a hoe removes weeds.'], ans: 3 },
+      { q: '4. Why do farmers use a seed planter?', opts: ['A) To collect vegetables from the fields', 'B) To put seeds into the ground in rows', 'C) To carry water to the animals', 'D) To keep birds away from crops'], ans: 1 },
+      { q: '5. What did Mariano learn about the silo?', opts: ['A) It is used to milk cows.', 'B) It is used to dig holes.', 'C) It is used to store grain and animal food.', 'D) It is used to collect leaves.'], ans: 2 },
+      { q: '6. What is the main idea of the story?', opts: ['A) Mariano learned how farmers use different tools and machines.', 'B) Mariano wanted to become a veterinarian.', 'C) Mariano bought new equipment for his uncle.', 'D) Mariano learned how to cook farm vegetables.'], ans: 0 }
+    ];
+    const rcSelected = new Array(6).fill(-1);
+
+    function initActivity7() {
+      const container = document.getElementById('act7-questions');
+      container.innerHTML = '';
+      rcQuestions.forEach((item, qi) => {
+        const optsHtml = item.opts.map((opt, oi) => `
+          <div id="rc-opt-${qi}-${oi}" class="mc-option" onclick="selectRcOption(${qi}, ${oi})">
+            <span class="w-4 h-4 rounded-full border-2 shrink-0 inline-block" style="border-color: var(--accent-primary);" id="rc-dot-${qi}-${oi}"></span>
+            <span>${opt}</span>
+          </div>
+        `).join('');
+        container.innerHTML += `
+          <div class="space-y-2">
+            <div class="font-black text-base">${item.q}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optsHtml}</div>
+          </div>
+        `;
+      });
+    }
+
+    function selectRcOption(qi, oi) {
+      if (checked[6]) return;
+      rcSelected[qi] = oi;
+      rcQuestions[qi].opts.forEach((_, idx) => {
+        const el = document.getElementById(`rc-opt-${qi}-${idx}`);
+        const dot = document.getElementById(`rc-dot-${qi}-${idx}`);
+        if (idx === oi) {
+          el.classList.add('selected');
+          dot.style.backgroundColor = 'var(--accent-amber)';
+        } else {
+          el.classList.remove('selected');
+          dot.style.backgroundColor = 'transparent';
+        }
+      });
+    }
+
+    function checkActivity7() {
+      let correct = 0;
+      rcQuestions.forEach((item, qi) => {
+        item.opts.forEach((_, oi) => {
+          const el = document.getElementById(`rc-opt-${qi}-${oi}`);
+          el.style.pointerEvents = 'none';
+          if (oi === item.ans) el.classList.add('correct');
+          else if (oi === rcSelected[qi]) el.classList.add('incorrect');
+        });
+        if (rcSelected[qi] === item.ans) correct++;
+      });
+      const pct = (correct / rcQuestions.length) * 100;
+      markBadge(7, pct);
+      showFeedback('act7-feedback', `You answered <strong>${correct} / ${rcQuestions.length}</strong> questions correctly (${Math.round(pct)}%).`, pct >= 70);
+    }
+
+    // ==================== ACTIVITY 8: WORD COMPLETION ====================
+    // Each sentence has 3 words missing exactly 2 letters
+    const wcData = [
+      { parts: ['A fa', 'er uses a tr', 'tor to pu', ' heavy equipment.'], ans: ['rm', 'ac', 'll'] },
+      { parts: ['A farmer uses a sh', 'el to dig ho', 's in the gr', 'nd.'], ans: ['ov', 'le', 'ou'] },
+      { parts: ['A farmer uses a ra', ' to co', 'ect le', 'es.'], ans: ['ke', 'll', 'av'] },
+      { parts: ['A farmer uses a bu', 'et to ca', 'y wa', 'r.'], ans: ['ck', 'rr', 'te'] },
+      { parts: ['A farmer uses a fe', 'e to ke', ' an', 'als safe.'], ans: ['nc', 'ep', 'im'] },
+      { parts: ['A farmer uses a ba', ' to st', 'e to', 's.'], ans: ['rn', 'or', 'ol'] },
+      { parts: ['A farmer uses a ho', ' to gi', ' pl', 'ts water.'], ans: ['se', 've', 'an'] },
+      { parts: ['A farmer uses a la', 'er to re', 'h hi', ' places.'], ans: ['dd', 'ac', 'gh'] }
+    ];
+
+    function initActivity8() {
+      const container = document.getElementById('act8-sentences');
+      container.innerHTML = '';
+      wcData.forEach((row, si) => {
+        let html = `<span class="font-black mr-2" style="color: var(--accent-primary);">${si + 1}.</span>`;
+        for (let i = 0; i < 3; i++) {
+          html += `<span>${row.parts[i]}</span><span class="shiny-box-inline"><input type="text" maxlength="2" id="wc-${si}-${i}" autocomplete="off" /></span>`;
+        }
+        html += `<span>${row.parts[3]}</span>`;
+        container.innerHTML += `<div class="p-4 rounded-xl border text-base sm:text-lg font-semibold leading-loose" style="background-color: var(--bg-page); border-color: var(--border-soft);">${html}</div>`;
+      });
+    }
+
+    function checkActivity8() {
+      let correct = 0;
+      const total = wcData.length * 3;
+      wcData.forEach((row, si) => {
+        row.ans.forEach((expected, i) => {
+          const inp = document.getElementById(`wc-${si}-${i}`);
+          inp.readOnly = true;
+          inp.classList.add('locked-input');
+          if (inp.value.trim().toLowerCase() === expected.toLowerCase()) {
+            correct++;
+            inp.style.backgroundColor = 'rgba(22,163,74,0.22)';
+          } else {
+            inp.style.backgroundColor = 'rgba(220,38,38,0.22)';
+            inp.value = expected;
+          }
+        });
+      });
+      const pct = (correct / total) * 100;
+      markBadge(8, pct);
+      showFeedback('act8-feedback', `You completed <strong>${correct} / ${total}</strong> blanks correctly (${Math.round(pct)}%). Wrong answers now show the correct letters.`, pct >= 70);
+    }
+
+    // ==================== ACTIVITY 9: DESCRIBING A FARM ====================
+    function initActivity9() {
+      const container = document.getElementById('act9-inputs');
+      container.innerHTML = '';
+      for (let i = 1; i <= 8; i++) {
+        container.innerHTML += `
+          <div>
+            <label class="block text-sm font-black mb-1">Sentence ${i}:</label>
+            <div class="shiny-box">
+              <input type="text" id="act9-s${i}" placeholder="Describe something you see in Image7..." />
+            </div>
+          </div>`;
+      }
+    }
+
+    function checkActivity9() {
+      let valid = 0;
+      for (let i = 1; i <= 8; i++) {
+        const inp = document.getElementById(`act9-s${i}`);
+        inp.readOnly = true;
+        inp.classList.add('locked-input');
+        if (inp.value.trim().split(/\s+/).filter(Boolean).length >= 3) {
+          valid++;
+          inp.style.backgroundColor = 'rgba(22,163,74,0.16)';
+        } else {
+          inp.style.backgroundColor = 'rgba(220,38,38,0.16)';
+        }
+      }
+      const pct = (valid / 8) * 100;
+      markBadge(9, pct);
+      showFeedback('act9-feedback', `You wrote <strong>${valid} / 8</strong> descriptive sentences (${Math.round(pct)}%).`, pct >= 60);
+    }
+
+    // ==================== ACTIVITY 10: DICTATION ====================
+    const dictationKeys = [
+      'A farmer uses a tractor to pull heavy equipment.',
+      'A farmer uses a shovel to dig holes in the ground.',
+      'A farmer uses a rake to collect leaves.',
+      'A farmer uses a hoe to remove weeds from the soil.',
+      'A farmer uses a pitchfork to move hay.',
+      'A farmer uses a wheelbarrow to carry soil and plants.',
+      'A farmer uses a plow to turn the soil before planting.',
+      'A farmer uses a watering can to give water to plants.'
+    ];
+
+    function initActivity10() {
+      const container = document.getElementById('act10-items');
+      container.innerHTML = '';
+      dictationKeys.forEach((sent, i) => {
+        container.innerHTML += `
+          <div class="p-4 rounded-xl border space-y-2.5" style="background-color: var(--bg-page); border-color: var(--border-soft);">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-black text-base">${i + 1}.</span>
+              <audio controls src="Audio${i + 1}.mp3" class="h-9 flex-1 min-w-[180px]"></audio>
+              <button onclick="speakText('${sent.replace(/'/g, "\\'")}')" class="btn-3d btn-sky text-xs !py-1.5 !px-3">🔊 Voice</button>
+            </div>
+            <div class="shiny-box">
+              <input type="text" id="act10-in-${i}" placeholder="Type the sentence you heard..." />
+            </div>
+            <div id="act10-msg-${i}" class="text-xs font-bold hidden"></div>
+          </div>
+        `;
+      });
+    }
+
+    function normalizeSent(s) {
+      return s.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    function checkActivity10() {
+      let correct = 0;
+      dictationKeys.forEach((expected, i) => {
+        const inp = document.getElementById(`act10-in-${i}`);
+        const msg = document.getElementById(`act10-msg-${i}`);
+        inp.readOnly = true;
+        inp.classList.add('locked-input');
+        msg.classList.remove('hidden');
+        if (normalizeSent(inp.value) === normalizeSent(expected)) {
+          correct++;
+          inp.style.backgroundColor = 'rgba(22,163,74,0.18)';
+          msg.textContent = '✅ Exact match!';
+          msg.style.color = '#16a34a';
+        } else {
+          inp.style.backgroundColor = 'rgba(220,38,38,0.18)';
+          msg.textContent = `❌ Answer: ${expected}`;
+          msg.style.color = '#dc2626';
+        }
+      });
+      const pct = (correct / dictationKeys.length) * 100;
+      markBadge(10, pct);
+      showFeedback('act10-feedback', `You wrote <strong>${correct} / ${dictationKeys.length}</strong> dictation sentences accurately (${Math.round(pct)}%).`, pct >= 70);
+    }
+
+    // ==================== ACTIVITY 11: SYNTAX ====================
+    const syntaxSentences = [
+      'A tractor pulls heavy equipment.',
+      'A shovel digs holes in soil.',
+      'A rake collects dry leaves.',
+      'A hoe removes small weeds.',
+      'A wheelbarrow carries plants and soil.',
+      'A fence keeps animals safe.',
+      'A silo stores animal food.',
+      'A scarecrow keeps birds away.',
+      'A ladder reaches high places.',
+      'A harvester collects farm crops.'
+    ];
+    let syntaxUserOrder = [];
+
+    function initActivity11() {
+      const container = document.getElementById('act11-items');
+      container.innerHTML = '';
+      syntaxUserOrder = syntaxSentences.map(() => []);
+
+      syntaxSentences.forEach((sent, si) => {
+        const words = sent.split(' ');
+        const shuffled = [...words].sort(() => Math.random() - 0.5);
+        container.innerHTML += `
+          <div class="p-4 rounded-xl border space-y-2.5" style="background-color: var(--bg-page); border-color: var(--border-soft);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-black text-sm">Sentence ${si + 1}</span>
+              <button onclick="speakText('${sent.replace(/'/g, "\\'")}')" class="btn-3d btn-sky text-xs !py-1 !px-2.5">🔊 Hear Sentence</button>
+            </div>
+            <div class="text-xs font-bold" style="color: var(--text-muted);">Tap words to move them into your sentence box:</div>
+            <div id="syn-bank-${si}" class="flex flex-wrap gap-1 min-h-[38px]"></div>
+            <div id="syn-target-${si}" class="drop-zone"></div>
+            <div id="syn-msg-${si}" class="text-xs font-bold hidden"></div>
+          </div>
+        `;
+        renderSyntaxRow(si, shuffled, []);
+      });
+    }
+
+    function renderSyntaxRow(si, bankWords, chosenWords) {
+      syntaxUserOrder[si] = chosenWords;
+      const bankEl = document.getElementById(`syn-bank-${si}`);
+      const targetEl = document.getElementById(`syn-target-${si}`);
+      bankEl.innerHTML = '';
+      targetEl.innerHTML = '';
+
+      bankWords.forEach((w, idx) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'word-chip';
+        chip.textContent = w;
+        chip.onclick = () => {
+          if (checked[10]) return;
+          const nb = [...bankWords]; nb.splice(idx, 1);
+          renderSyntaxRow(si, nb, [...chosenWords, w]);
+        };
+        bankEl.appendChild(chip);
+      });
+
+      chosenWords.forEach((w, idx) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'word-chip';
+        chip.style.background = 'linear-gradient(180deg, #52a35f, #35753f)';
+        chip.style.color = '#fff';
+        chip.style.boxShadow = '0 3px 0 #214d28';
+        chip.textContent = w;
+        chip.onclick = () => {
+          if (checked[10]) return;
+          const nc = [...chosenWords]; nc.splice(idx, 1);
+          renderSyntaxRow(si, [...bankWords, w], nc);
+        };
+        targetEl.appendChild(chip);
+      });
+    }
+
+    function checkActivity11() {
+      let correct = 0;
+      syntaxSentences.forEach((expected, si) => {
+        const built = syntaxUserOrder[si].join(' ');
+        const msg = document.getElementById(`syn-msg-${si}`);
+        const targetEl = document.getElementById(`syn-target-${si}`);
+        msg.classList.remove('hidden');
+        if (normalizeSent(built) === normalizeSent(expected)) {
+          correct++;
+          targetEl.style.borderColor = '#16a34a';
+          targetEl.style.backgroundColor = 'rgba(22,163,74,0.16)';
+          msg.textContent = '✅ Correct sentence!';
+          msg.style.color = '#16a34a';
+        } else {
+          targetEl.style.borderColor = '#dc2626';
+          targetEl.style.backgroundColor = 'rgba(220,38,38,0.16)';
+          msg.textContent = `❌ Correct: ${expected}`;
+          msg.style.color = '#dc2626';
+        }
+      });
+      const pct = (correct / syntaxSentences.length) * 100;
+      markBadge(11, pct);
+      showFeedback('act11-feedback', `You built <strong>${correct} / ${syntaxSentences.length}</strong> sentences correctly (${Math.round(pct)}%).`, pct >= 70);
+    }
+
+    // ==================== ACTIVITY 12: WORD SEARCH ====================
+    const wsWords = [
+      'TRACTOR', 'SHOVEL', 'RAKE', 'HOE', 'PITCHFORK', 'WHEELBARROW', 'PLOW',
+      'WATERINGCAN', 'HOSE', 'BUCKET', 'FENCE', 'BARN', 'SILO', 'SCARECROW',
+      'LADDER', 'MILKING', 'MACHINE', 'FEEDING', 'TROUGH', 'SEED', 'PLANTER',
+      'SPRINKLER', 'HARVESTER'
+    ];
+    const WS_SIZE = 18;
+    const wsColors = ['#ef4444','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899','#14b8a6','#f97316','#84cc16','#06b6d4'];
+    let wsGrid = [];
+    let wsFound = new Set();
+    let wsStartCell = null;
+    let wsTimerInt = null;
+    let wsSeconds = 0;
+
+    function initWordSearch() {
+      wsFound.clear();
+      wsStartCell = null;
+      wsGrid = Array.from({ length: WS_SIZE }, () => Array(WS_SIZE).fill(''));
+      const dirs = [[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]];
+
+      // Place longer words first for reliable placement with overlapping letters
+      const sorted = [...wsWords].sort((a, b) => b.length - a.length);
+      sorted.forEach(word => {
+        let placed = false;
+        for (let attempt = 0; attempt < 200 && !placed; attempt++) {
+          const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+          const r0 = Math.floor(Math.random() * WS_SIZE);
+          const c0 = Math.floor(Math.random() * WS_SIZE);
+          const rEnd = r0 + dr * (word.length - 1);
+          const cEnd = c0 + dc * (word.length - 1);
+          if (rEnd < 0 || rEnd >= WS_SIZE || cEnd < 0 || cEnd >= WS_SIZE) continue;
+          let canPlace = true;
+          for (let i = 0; i < word.length; i++) {
+            const ch = wsGrid[r0 + dr * i][c0 + dc * i];
+            if (ch !== '' && ch !== word[i]) { canPlace = false; break; }
+          }
+          if (canPlace) {
+            for (let i = 0; i < word.length; i++) {
+              wsGrid[r0 + dr * i][c0 + dc * i] = word[i];
+            }
+            placed = true;
+          }
+        }
+      });
+
+      const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      for (let r = 0; r < WS_SIZE; r++) {
+        for (let c = 0; c < WS_SIZE; c++) {
+          if (wsGrid[r][c] === '') wsGrid[r][c] = alpha[Math.floor(Math.random() * alpha.length)];
+        }
+      }
+
+      renderWordSearch();
+      clearInterval(wsTimerInt);
+      wsSeconds = 0;
+      document.getElementById('ws-timer').textContent = '00:00';
+      wsTimerInt = setInterval(() => {
+        wsSeconds++;
+        const m = String(Math.floor(wsSeconds / 60)).padStart(2, '0');
+        const s = String(wsSeconds % 60).padStart(2, '0');
+        document.getElementById('ws-timer').textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function renderWordSearch() {
+      const gridEl = document.getElementById('ws-grid');
+      gridEl.innerHTML = '';
+      for (let r = 0; r < WS_SIZE; r++) {
+        for (let c = 0; c < WS_SIZE; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'ws-cell';
+          cell.id = `ws-${r}-${c}`;
+          cell.textContent = wsGrid[r][c];
+          cell.addEventListener('click', () => onWsCellClick(r, c));
+          gridEl.appendChild(cell);
+        }
+      }
+      renderWordBank();
+    }
+
+    function renderWordBank() {
+      const bank = document.getElementById('ws-word-bank');
+      bank.innerHTML = '';
+      wsWords.forEach(w => {
+        const span = document.createElement('span');
+        span.className = 'px-2.5 py-1 rounded-lg text-xs font-black border';
+        if (wsFound.has(w)) {
+          span.style.textDecoration = 'line-through';
+          span.style.opacity = '0.5';
+          span.style.backgroundColor = 'rgba(22,163,74,0.22)';
+          span.style.borderColor = '#16a34a';
+        } else {
+          span.style.backgroundColor = 'var(--mc-tint)';
+          span.style.borderColor = 'var(--border-soft)';
+        }
+        span.textContent = w;
+        bank.appendChild(span);
+      });
+      document.getElementById('ws-found-count').textContent = wsFound.size;
+    }
+
+    function onWsCellClick(r, c) {
+      if (checked[11]) return;
+      if (!wsStartCell) {
+        wsStartCell = { r, c };
+        document.getElementById(`ws-${r}-${c}`).classList.add('selecting');
+        return;
+      }
+      const { r: r0, c: c0 } = wsStartCell;
+      document.getElementById(`ws-${r0}-${c0}`).classList.remove('selecting');
+      wsStartCell = null;
+
+      const dr = Math.sign(r - r0);
+      const dc = Math.sign(c - c0);
+      const dist = Math.max(Math.abs(r - r0), Math.abs(c - c0));
+      if (dist === 0) return;
+      if (r0 + dr * dist !== r || c0 + dc * dist !== c) return;
+
+      let word = '';
+      const coords = [];
+      for (let i = 0; i <= dist; i++) {
+        const rr = r0 + dr * i, cc = c0 + dc * i;
+        word += wsGrid[rr][cc];
+        coords.push([rr, cc]);
+      }
+      const rev = word.split('').reverse().join('');
+      const match = wsWords.includes(word) ? word : (wsWords.includes(rev) ? rev : null);
+      if (match && !wsFound.has(match)) {
+        wsFound.add(match);
+        const color = wsColors[wsFound.size % wsColors.length];
+        coords.forEach(([rr, cc]) => {
+          const el = document.getElementById(`ws-${rr}-${cc}`);
+          el.style.backgroundColor = color;
+          el.style.color = '#ffffff';
+        });
+        renderWordBank();
+      }
+    }
+
+    function checkActivity12() {
+      clearInterval(wsTimerInt);
+      const pct = (wsFound.size / wsWords.length) * 100;
+      markBadge(12, pct);
+      showFeedback('act12-feedback', `You found <strong>${wsFound.size} / ${wsWords.length}</strong> farm words (${Math.round(pct)}%)!`, pct >= 60);
+    }
+
+    // ==================== RESULTS & CHARTS ====================
+    let barChartInst = null;
+    let doughChartInst = null;
+
+    function buildResultsView() {
+      const name = document.getElementById('student-name').value.trim() || 'Student';
+      const date = document.getElementById('student-date').value || new Date().toISOString().split('T')[0];
+      document.getElementById('res-name').textContent = name;
+      document.getElementById('res-date').textContent = `Date: ${date}`;
+
+      const avg = Math.round(scores.reduce((a, b) => a + b, 0) / 12);
+      document.getElementById('res-overall-pct').textContent = `${avg}%`;
+      const stars = avg >= 90 ? '⭐⭐⭐⭐⭐' : avg >= 75 ? '⭐⭐⭐⭐' : avg >= 60 ? '⭐⭐⭐' : avg >= 40 ? '⭐⭐' : '⭐';
+      document.getElementById('res-stars').textContent = stars;
+
+      const fb = avg >= 85
+        ? 'Outstanding work on the farm! You mastered A2 farm equipment vocabulary and comprehension.'
+        : avg >= 65
+          ? 'Great job! You know many farm tools and sentences. Review the recommendations below to reach 100%.'
+          : 'Good effort! Keep practicing the flashcards, audio activities, and reading story to boost your score.';
+      document.getElementById('res-feedback-msg').textContent = fb;
+
+      // Breakdown list
+      const list = document.getElementById('res-breakdown-list');
+      list.innerHTML = '';
+      activityNames.forEach((aname, i) => {
+        const s = scores[i];
+        const color = s >= 75 ? '#16a34a' : s >= 45 ? '#d99126' : '#dc2626';
+        list.innerHTML += `
+          <div class="p-3 rounded-xl border" style="background-color: var(--bg-page); border-color: var(--border-soft);">
+            <div class="flex justify-between items-center text-sm font-black mb-1">
+              <span>${i + 1}. ${aname}</span>
+              <span style="color: ${color};">${s}% ${checked[i] ? '✓' : '(Not checked)'}</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full overflow-hidden" style="background-color: var(--mc-tint);">
+              <div class="h-full rounded-full" style="width: ${s}%; background-color: ${color};"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      // 8 Specific Recommendations
+      const recs = [
+        scores[0] < 70 ? 'Activity 1 (Video Discussion): Rewatch Video1 and write 5 full sentences starting with "In the video, I can see..."' : 'Activity 1 (Video Discussion): Excellent writing! Try adding adjectives like "big red" or "wooden" to describe farm tools.',
+        scores[1] < 70 ? 'Activity 2 (Flashcards): Flip through all 20 flashcards and repeat each word aloud twice for stronger memory.' : 'Activity 2 (Flashcards): Great review! Quiz yourself by covering the sentence and explaining each tool\'s job.',
+        scores[2] < 70 ? 'Activity 3 (Comic Story): Write complete 5–8 word sentences describing who, what, and where in each comic panel.' : 'Activity 3 (Comic Story): Wonderful storytelling! Try using connectors like "then", "next", and "finally".',
+        scores[3] < 70 ? 'Activity 4 (Conversation): Practice matching each question ("What is it for?") with its purpose ("It is used to...").' : 'Activity 4 (Conversation): Strong dialogue skills! Practice reading both Student A and B aloud with a partner.',
+        scores[4] < 70 ? 'Activity 5 (Vocabulary Audio): Listen to all 20 audio sentences and check each box after repeating clearly.' : 'Activity 5 (Vocabulary Audio): Great pronunciation practice! Try recording yourself saying 5 words.',
+        scores[5] < 70 ? 'Activity 6 (Reading & Listening): Listen to Audio9 while following the story, then underline key tool names like silo, plow, and rake.' : 'Activity 6 (Reading Comprehension): Super reading skills! Summarize Mariano\'s day in 3 sentences.',
+        scores[9] < 70 ? 'Activity 10 (Dictation): Replay Audio1–Audio8 slowly and double-check spelling of "wheelbarrow", "pitchfork", and "watering can".' : 'Activity 10 (Dictation): Excellent listening accuracy! Focus on capital letters and periods.',
+        scores[10] < 70 || scores[11] < 70 ? 'Activities 11 & 12 (Syntax & Word Search): Remember English word order (Subject + Verb + Object) and scan diagonally in the Word Search.' : 'Activities 11 & 12 (Syntax & Word Search): Fantastic! You mastered sentence building and farm vocabulary spelling.'
+      ];
+      document.getElementById('res-recommendations').innerHTML = recs.map(r => `<li>${r}</li>`).join('');
+
+      renderCharts();
+    }
+
+    function renderCharts() {
+      if (typeof Chart === 'undefined') return;
+      const isDark = document.documentElement.classList.contains('dark');
+      const textColor = isDark ? '#f3f7f2' : '#243326';
+      const gridColor = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)';
+
+      const barCtx = document.getElementById('resultsBarChart').getContext('2d');
+      if (barChartInst) barChartInst.destroy();
+      barChartInst = new Chart(barCtx, {
+        type: 'bar',
+        data: {
+          labels: activityNames.map((_, i) => `A${i + 1}`),
+          datasets: [{
+            label: 'Score (%)',
+            data: scores,
+            backgroundColor: [
+              '#3d7a47','#d99126','#b84233','#3b82b6','#68a357','#f59e0b',
+              '#10b981','#8b5cf6','#ec4899','#14b8a6','#f97316','#06b6d4'
+            ],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, max: 100, ticks: { color: textColor }, grid: { color: gridColor } },
+            x: { ticks: { color: textColor }, grid: { display: false } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      const avg = Math.round(scores.reduce((a, b) => a + b, 0) / 12);
+      const dCtx = document.getElementById('resultsDoughnutChart').getContext('2d');
+      if (doughChartInst) doughChartInst.destroy();
+      doughChartInst = new Chart(dCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Mastered', 'Remaining'],
+          datasets: [{
+            data: [avg, Math.max(0, 100 - avg)],
+            backgroundColor: ['#3d7a47', isDark ? '#2c3e30' : '#e5e9e2'],
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: textColor } } }
+        }
+      });
+    }
+
+    // ==================== INITIALIZE ON LOAD ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('student-date').value = new Date().toISOString().split('T')[0];
+      initActivity1();
+      renderFlashcard();
+      initActivity3();
+      initActivity4();
+      initActivity5();
+      resetPuzzle();
+      initActivity7();
+      initActivity8();
+      initActivity9();
+      initActivity10();
+      initActivity11();
+      initWordSearch();
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
